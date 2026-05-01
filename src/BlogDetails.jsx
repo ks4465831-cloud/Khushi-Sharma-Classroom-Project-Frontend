@@ -5,39 +5,33 @@ function BlogDetails(){
     const [blog, setBlog] = useState(null);
     const navigate = useNavigate();
 
-    function fetchBlogDetails() {
-        fetch(`http://localhost:5000/blogs/${id}`)
-            .then(response => response.json())
-            .then(data => setBlog(data))
-            .catch(error => console.error('Error fetching blog details:', error));
-    }
-
-    function handleDelete() {
-        fetch(`http://localhost:5000/blogs/${id}`, {
-            method: 'DELETE',
-        }).then(() => {
-          navigate('/');
-        }).catch(error => console.error('Error deleting blog:', error));
-
-    }
-
     useEffect(() => {
-        fetchBlogDetails();
+        // Load from localStorage
+        const storedBlogs = JSON.parse(localStorage.getItem('blogs') || '[]');
+        const foundBlog = storedBlogs.find(b => b.id === id);
+        setBlog(foundBlog || null);
     }, [id]);
 
+    function handleDelete() {
+        // Remove from localStorage
+        const storedBlogs = JSON.parse(localStorage.getItem('blogs') || '[]');
+        const updatedBlogs = storedBlogs.filter(b => b.id !== id);
+        localStorage.setItem('blogs', JSON.stringify(updatedBlogs));
+        navigate('/');
+    }
 
-        return(
-            <div>
-                {blog && (
-                    <div>
-                        <h2>{blog.title}</h2>
-                        <img src={blog.img} alt={blog.title} width={300} />
-                        <p>{blog.body}</p>
-                        <button onClick={handleDelete}>Delete</button>
-                    </div>
-                )}
-            </div>
-        );
+    return(
+        <div>
+            {blog && (
+                <div>
+                    <h2>{blog.title}</h2>
+                    <img src={blog.img} alt={blog.title} width={300} />
+                    <p>{blog.body}</p>
+                    <button onClick={handleDelete}>Delete</button>
+                </div>
+            )}
+        </div>
+    );
 }
 
 export default BlogDetails;

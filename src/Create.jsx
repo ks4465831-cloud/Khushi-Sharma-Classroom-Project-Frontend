@@ -1,26 +1,33 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+
 function Create() {
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
   const [img, setImg] = useState('');
   const [author, setAuthor] = useState('mario');
-  
-  const navigate = useNavigate();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   function handleSubmit(e) {
     e.preventDefault();
-    const blog = { title, body, img, author };
-       
-    fetch("http://localhost:5000/blogs", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(blog)
-    }).then(() => {
-            navigate('/');
-    });
+    setIsSubmitting(true);
+    
+    const blog = { 
+      title, 
+      body, 
+      img, 
+      author,
+      id: Date.now().toString()
+    };
+    
+    // Get existing blogs from localStorage
+    const existingBlogs = JSON.parse(localStorage.getItem('blogs') || '[]');
+    
+    // Add new blog
+    const updatedBlogs = [...existingBlogs, blog];
+    localStorage.setItem('blogs', JSON.stringify(updatedBlogs));
+    
+    // Navigate to home
+    window.location.href = '/';
   }
   return (
     <div className="create">
@@ -55,7 +62,9 @@ function Create() {
           <option value="mario">mario</option>
           <option value="yoshi">yoshi</option>
         </select>
-        <button>Add Blog</button>
+        <button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? 'Adding...' : 'Add Blog'}
+        </button>
       </form>
     </div>
   );

@@ -1,15 +1,17 @@
-import { NavLink } from "react-router";
 const Navbar = () => {
   return (
     <nav className="navbar">
       <h1>The Blog</h1>
       <div className="links">
-        <NavLink to="/">Home</NavLink>
-        <NavLink to="/create" style={{ 
-          color: 'white', 
+        <a href="/">Home</a>
+        <a href="/create" style={{
+          color: 'white',
           backgroundColor: '#f1356d',
-          borderRadius: '8px' 
-        }}>New Blog</NavLink>
+          borderRadius: '8px',
+          padding: '6px 12px',
+          cursor: 'pointer',
+          textDecoration: 'none'
+        }}>New Blog</a>
       </div>
     </nav>
   );

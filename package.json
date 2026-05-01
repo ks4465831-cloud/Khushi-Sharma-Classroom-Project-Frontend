@@ -3,8 +3,10 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "scripts": {
+"scripts": {
     "dev": "vite",
+    "server": "node server.cjs",
+    "dev:all": "npm run server & npm run dev",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"
